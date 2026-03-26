@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenvest - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header" id="dashboardHeader">
+            <div class="header-content">
+                <div class="logo-row">
+                    <img src="symbol.jpeg" alt="Zenvest Logo" class="zenvest-logo-img">
+                    <h1 class="logo">Zenvest</h1>
+                    <button id="aiAssistantBtn" class="ai-assistant-btn" aria-label="Open AI Assistant">Financial Therapist 💡</button>
+                </div>
+                <div class="header-right">
+                    <span class="user-greeting" id="userGreeting"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- AI Assistant Popup -->
+        <div id="aiAssistantPopup" class="assistant-popup" aria-live="polite" aria-hidden="true">
+            <h4>Financial Therapist 💬</h4>
+            <ul class="assistant-tips">
+                <li>You're spending more on coffee this week ☕</li>
+                <li>Try saving ₹500 tomorrow 💡</li>
+                <li>Set a weekly budget reminder for groceries 🛒</li>
+            </ul>
+            <button class="assistant-close" onclick="toggleAIAssistant(false)">Close</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-card">
+                    <div class="hero-content">
+                        <h2 id="heroGreeting">Hey there 👋</h2>
+                        <p class="hero-subtitle">Track your vibe 💫</p>
+                        <p class="hero-insight">You saved 12% more this week 💚</p>
+                    </div>
+                    <div class="hero-icon">📊</div>
+                </div>
+            </section>
+
+            <!-- Real-Time Monitoring Section -->
+            <section class="realtime-monitoring-section">
+                <h3 class="section-title">Real-Time Monitoring 📡</h3>
+                <div class="realtime-grid">
+                    <!-- Today's Spending -->
+                    <div class="monitoring-card live">
+                        <div class="monitoring-header">
+                            <h4>Today's Spending</h4>
+                            <span class="live-indicator" id="liveIndicator1"></span>
+                        </div>
+                        <p class="monitoring-value" id="todaySpending">₹0</p>
+                        <div class="monitoring-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="todayProgress" style="width: 0%"></div>
+                            </div>
+                            <p class="progress-label" id="todayProgressLabel">0% of daily budget</p>
+                        </div>
+                        <p class="monitoring-insight" id="todayInsight">No spending yet today</p>
+                    </div>
+
+                    <!-- This Month's Budget -->
+                    <div class="monitoring-card live">
+                        <div class="monitoring-header">
+                            <h4>Monthly Budget</h4>
+                            <span class="live-indicator" id="liveIndicator2"></span>
+                        </div>
+                        <p class="monitoring-value" id="monthlySpending">₹0</p>
+                        <div class="monitoring-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="monthlyProgress" style="width: 0%"></div>
+                            </div>
+                            <p class="progress-label" id="monthlyProgressLabel">0% of monthly budget</p>
+                        </div>
+                        <p class="monitoring-insight" id="monthlyInsight">Budget status normal</p>
+                    </div>
+
+                    <!-- Budget Alert -->
+                    <div class="monitoring-card alert-card">
+                        <div class="monitoring-header">
+                            <h4>Budget Alerts</h4>
+                            <span class="alert-icon">⚠️</span>
+                        </div>
+                        <div id="budgetAlerts" class="alerts-list">
+                            <p class="alert-item normal">✓ All spending within limits</p>
+                        </div>
+                    </div>
+
+                    <!-- Spending Velocity -->
+                    <div class="monitoring-card">
+                        <div class="monitoring-header">
+                            <h4>Spending Rate</h4>
+                            <span class="velocity-badge" id="velocityBadge">Normal</span>
+                        </div>
+                        <p class="monitoring-value" id="spendingRate">₹0/hr</p>
+                        <p class="monitoring-insight" id="rateInsight">Average spending rate this hour</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Overview Cards -->
+            <section class="overview-section">
+                <div class="overview-grid">
+                    <!-- Savings Goal Card -->
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>💰 Savings Goal</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="overview-label">Goal: ₹1,00,000</p>
+                            <p class="overview-amount">Saved: ₹40,000</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <p class="progress-text">40% Complete</p>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Spending Card -->
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>📊 Monthly Spending</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="spending-row">
+                                <p class="spending-label">Spent:</p>
+                                <p class="spending-amount">₹12,000</p>
+                            </div>
+                            <div class="spending-row">
+                                <p class="spending-label">Remaining:</p>
+                                <p class="spending-remaining">₹8,000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Card -->
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3>⚡ Quick Actions</h3>
+                        </div>
+                        <div class="card-content quick-actions">
+<button class="action-btn" onclick="openAddExpenseModal()">Add Expense</button>
+                            <button class="action-btn secondary" onclick="openRecurringModal()">Add Recurring</button>
+                            <button class="action-btn secondary" onclick="openFutureModal()">Future Expense</button>
+                            <button class="action-btn secondary">Add Income</button>
+                            <button class="action-btn secondary">Analytics</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Balance Card -->
+            <section class="balance-section">
+                <div class="balance-card">
+                    <div class="balance-content">
+                        <p class="balance-label">Total Balance</p>
+                        <h2 class="balance-amount">₹50,000</h2>
+                        <p class="balance-change">+12% this week ↑</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="analytics-section">
+                <!-- Weekly Expense Trend Chart -->
+                <div class="analytics-card">
+                    <h3 class="analytics-title">Your Weekly Expense Trend 📈</h3>
+                    <div class="line-chart-container">
+                        <canvas id="expenseTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Category Tracker -->
+                <div class="category-tracker">
+                    <h3 class="tracker-title">Top Spending Categories</h3>
+                    <div id="categoryCards" class="category-cards-grid"></div>
+                </div>
+
+                <!-- Spending DNA Chart - Premium Hero Section -->
+                <div class="spending-dna-hero">
+                    <div class="dna-glow-bg"></div>
+                    <div class="animated-bg-text">
+                        <span class="bg-text-item">Spend wisely</span>
+                        <span class="bg-text-item">Track smarter</span>
+                        <span class="bg-text-item">Save better</span>
+                    </div>
+                    
+                    <div class="analytics-card dna-premium-card">
+                        <div class="dna-header">
+                            <div>
+                                <h3 class="analytics-title">Your Spending DNA 🧬</h3>
+                                <p class="dna-subtitle">Where your money flows</p>
+                            </div>
+                        </div>
+                        
+<div class="dna-chart-wrapper">
+                            <div class="donut-chart-container" id="spendingChartSection">
+                                <canvas id="spendingChart"></canvas>
+                            </div>
+                            <div id="chartTooltip" class="chart-tooltip" style="display: none;">
+                                <div class="tooltip-content">
+                                    <p class="tooltip-category"></p>
+                                    <p class="tooltip-value"></p>
+                                    <p class="tooltip-percentage"></p>
+                                </div>
+                            </div>
+                            <div id="chartLegend" class="chart-legend"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Insights Card -->
+            <section class="insights-section">
+                <div class="insights-card">
+                    <div class="insights-header">
+                        <h3>💡 Zenvest AI Says</h3>
+                    </div>
+                    <div id="actionableInsightsContainer" class="insights-list">
+                        <div class="insight-item">
+                            <span class="insight-icon">🛍️</span>
+                            <p>Load insights...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Recommendations Section -->
+            <section class="recommendations-section">
+                <h3 class="section-title">🤖 AI Recommendations</h3>
+                <div id="aiRecommendationsContainer" class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <div class="rec-header">
+                            <span class="rec-icon">💰</span>
+                            <h4>Loading recommendations...</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals & Progress Section -->
+            <section class="goals-section">
+                <h3 class="section-title">🎯 Financial Goals</h3>
+                <div id="goalsContainer" class="goals-grid">
+                    <div class="goal-card">
+                        <p>Loading goals...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weekly Tracker -->
+            <section class="weekly-section">
+                <h3 class="section-title">Weekly Tracker 📅</h3>
+                <div class="weekly-grid">
+                    <div class="day-card">
+                        <p class="day-name">Mon</p>
+                        <p class="day-amount">₹450</p>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Tue</p>
+                        <p class="day-amount">₹380</p>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Wed</p>
+                        <p class="day-amount">₹520</p>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Thu</p>
+                        <p class="day-amount">₹290</p>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Fri</p>
+                        <p class="day-amount">₹680</p>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Sat</p>
+                        <p class="day-amount">₹920</p>
+                    </div>
+                    <div class="day-card">
+                        <p class="day-name">Sun</p>
+                        <p class="day-amount">₹410</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Background Text -->
+    <div class="floating-phrases" aria-hidden="true">
+        <span class="floating-phrase">Spend wisely 💸</span>
+        <span class="floating-phrase phrase-highlight">Save like a pro 💰</span>
+        <span class="floating-phrase">Therapist for your wallet 🧠</span>
+    </div>
+
+    <!-- Upcoming & Recurring Section -->
+    <section class="upcoming-section">
+        <h3 class="section-title">Upcoming & Recurring 🔄</h3>
+        <div class="upcoming-grid">
+            <div class="upcoming-card">
+                <div class="card-header">
+                    <h4>📅 Future Expenses</h4>
+                    <p class="upcoming-total" id="futureTotal">₹0</p>
+                </div>
+                <div id="futureList" class="expense-list"></div>
+                <button class="action-btn secondary full-width" onclick="openFutureModal()">Add Future</button>
+            </div>
+            <div class="upcoming-card">
+                <div class="card-header">
+                    <h4>🔁 Recurring</h4>
+                    <p class="upcoming-total" id="recurringTotal">₹0</p>
+                </div>
+                <div id="recurringList" class="expense-list"></div>
+                <button class="action-btn secondary full-width" onclick="openRecurringModal()">Manage Recurring</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button class="floating-btn" onclick="openAddExpenseModal()">+ Add Expense</button>
+
+    <!-- Bottom Navigation Bar (Mobile) -->
+    <nav class="bottom-navbar" id="bottomNavbar">
+        <a href="#" class="nav-item active" data-nav="home" onclick="navigateTo('home', event)">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="analytics" onclick="navigateTo('analytics', event)">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Analytics</span>
+        </a>
+        <a href="#" class="nav-item nav-add" data-nav="add" onclick="navigateTo('add', event)">
+            <span class="nav-icon">➕</span>
+            <span class="nav-label">Add</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="profile" onclick="navigateTo('profile', event)">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profile</span>
+        </a>
+    </nav>
+
+    <!-- Add Expense Modal -->
+    <!-- Recurring Expense Modal -->
+    <div id="recurringModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Recurring Expense 🔄</h3>
+                <button class="close-btn" onclick="closeRecurringModal()">&times;</button>
+            </div>
+            <form id="recurringForm" class="expense-form">
+                <div class="form-group">
+                    <label for="recurringCategory">Category</label>
+                    <select id="recurringCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Bills">📋 Bills</option>
+                        <option value="Other">💫 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="recurringAmount">Amount (₹)</label>
+                    <input type="number" id="recurringAmount" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="recurringNote">Note</label>
+                    <input type="text" id="recurringNote" placeholder="e.g. Rent, Netflix" required>
+                </div>
+                <div class="form-group">
+                    <label for="recurringFrequency">Frequency</label>
+                    <select id="recurringFrequency" required>
+                        <option value="">Select frequency</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="recurringStart">Start Date</label>
+                    <input type="date" id="recurringStart" required>
+                </div>
+                <div class="form-group">
+                    <label for="recurringEnd">End Date (Optional)</label>
+                    <input type="date" id="recurringEnd">
+                </div>
+                <button type="submit" class="submit-btn">Add Recurring</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Future Expense Modal -->
+    <div id="futureModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Future Expense 📅</h3>
+                <button class="close-btn" onclick="closeFutureModal()">&times;</button>
+            </div>
+            <form id="futureForm" class="expense-form">
+                <div class="form-group">
+                    <label for="futureCategory">Category</label>
+                    <select id="futureCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Bills">📋 Bills</option>
+                        <option value="Other">💫 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="futureAmount">Amount (₹)</label>
+                    <input type="number" id="futureAmount" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="futureNote">Note</label>
+                    <input type="text" id="futureNote" placeholder="e.g. Flight tickets" required>
+                </div>
+                <div class="form-group">
+                    <label for="futureDueDate">Due Date</label>
+                    <input type="date" id="futureDueDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="futurePriority">Priority</label>
+                    <select id="futurePriority" required>
+                        <option value="regular">Regular</option>
+                        <option value="important">Important</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Add Future Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Expense</h3>
+                <button class="close-btn" onclick="closeAddExpenseModal()">&times;</button>
+            </div>
+            <form id="expenseForm" class="expense-form">
+                <div class="form-group">
+                    <label for="expenseCategory">Category</label>
+                    <select id="expenseCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Entertainment">🎮 Entertainment</option>
+                        <option value="Bills">📋 Bills</option>
+                        <option value="Other">💫 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expenseAmount">Amount (₹)</label>
+                    <input 
+                        type="number" 
+                        id="expenseAmount" 
+                        placeholder="Enter amount" 
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="expenseNote">Note (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="expenseNote" 
+                        placeholder="Add a note"
+                    >
+                </div>
+                <button type="submit" class="submit-btn">Add Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
